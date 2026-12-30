@@ -1,0 +1,21 @@
+
+---
+- name: Configure our Ubuntu server
+  hosts: local
+  become: true
+
+  tasks:
+    - name: Update apt package index
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: Install required packages
+      ansible.builtin.apt:
+        name: "{{ common_packages }}"
+        state: present
+
+    - name: Create DevOps project directory
+      ansible.builtin.file:
+        path: "{{ project_directory }}"
+        state: directory
+        mode: "0755"

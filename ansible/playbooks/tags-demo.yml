@@ -1,0 +1,26 @@
+---
+- name: Learn Ansible tags
+  hosts: local
+  become: true
+
+  tasks:
+    - name: Install common packages
+      ansible.builtin.apt:
+        name: git
+        state: present
+      tags:
+        - packages
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: /opt/task-manager/tag-demo
+        state: directory
+        mode: "0755"
+      tags:
+        - directories
+
+    - name: Display deployment message
+      ansible.builtin.debug:
+        msg: "Application deployment task executed."
+      tags:
+        - deploy

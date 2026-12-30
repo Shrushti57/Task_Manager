@@ -1,0 +1,15 @@
+---
+- name: Update apt package index
+  ansible.builtin.apt:
+    update_cache: true
+
+- name: Install common packages
+  ansible.builtin.apt:
+    name: "{{ common_packages }}"
+    state: present
+
+- name: Create project directory
+  ansible.builtin.file:
+    path: "{{ project_directory }}"
+    state: directory
+    mode: "0755"

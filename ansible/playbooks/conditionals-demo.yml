@@ -1,0 +1,28 @@
+---
+- name: Learn Ansible conditionals
+  hosts: local
+  gather_facts: true
+  become: true
+
+  tasks:
+    - name: Display Ubuntu confirmation
+      ansible.builtin.debug:
+        msg: "This system is running Ubuntu!"
+      when: ansible_facts['distribution'] == "Ubuntu"
+
+    - name: Display CentOS confirmation
+      ansible.builtin.debug:
+        msg: "This system is running CentOS!"
+      when: ansible_facts['distribution'] == "CentOS"
+
+    - name: Check available memory
+      ansible.builtin.debug:
+        msg: "System has more than 4 GB RAM"
+      when: ansible_facts['memtotal_mb'] > 4096
+
+    - name: Create directory only on Ubuntu
+      ansible.builtin.file:
+        path: /opt/task-manager/ubuntu-specific
+        state: directory
+        mode: "0755"
+      when: ansible_facts['distribution'] == "Ubuntu"

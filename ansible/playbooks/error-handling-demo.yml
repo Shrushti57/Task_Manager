@@ -1,0 +1,27 @@
+---
+- name: Learn Ansible error handling
+  hosts: local
+
+  tasks:
+    - name: Demonstrate error handling
+      block:
+        - name: Successful task
+          ansible.builtin.debug:
+            msg: "This task is successful."
+
+        - name: Intentionally fail a task
+          ansible.builtin.command: /bin/false
+
+        - name: This task will be skipped
+          ansible.builtin.debug:
+            msg: "You won't see this message."
+
+      rescue:
+        - name: Handle the failure
+          ansible.builtin.debug:
+            msg: "The previous task failed. We are handling the error."
+
+      always:
+        - name: Always execute this task
+          ansible.builtin.debug:
+            msg: "This task executes regardless of success or failure."

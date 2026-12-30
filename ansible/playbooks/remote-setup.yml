@@ -1,0 +1,28 @@
+---
+- name: Configure remote Ubuntu server
+  hosts: remote
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Display remote hostname
+      ansible.builtin.debug:
+        msg: "Connected to {{ ansible_facts['hostname'] }}"
+
+    - name: Update apt package index
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: Install common packages
+      ansible.builtin.apt:
+        name:
+          - git
+          - curl
+          - wget
+        state: present
+
+    - name: Create Task Manager directory
+      ansible.builtin.file:
+        path: /opt/task-manager
+        state: directory
+        mode: "0755"

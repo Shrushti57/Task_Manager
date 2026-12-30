@@ -26,7 +26,24 @@ function App() {
     };
 
     useEffect(() => {
-        loadTasks();
+        let ignore = false;
+
+        getTasks()
+            .then((response) => {
+                if (!ignore) {
+                    setTasks(response.data.data);
+                }
+            })
+            .catch((error) => {
+                if (!ignore) {
+                    console.error("Failed to fetch tasks:", error);
+                    setMessage("Unable to load tasks.");
+                }
+            });
+
+        return () => {
+            ignore = true;
+        };
     }, []);
 
     // Create or update a task
@@ -77,7 +94,7 @@ function App() {
             await updateTask(task.id, {
                 title: task.title,
                 description: task.description,
-                completed: !Boolean(task.completed),
+                completed: !task.completed,
             });
 
             await loadTasks();

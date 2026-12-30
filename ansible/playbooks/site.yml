@@ -1,0 +1,7 @@
+---
+- name: Configure Task Manager infrastructure
+  hosts: local
+  become: true
+
+  roles:
+    - common

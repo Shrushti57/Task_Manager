@@ -22,6 +22,13 @@ app.get("/health", (req, res) => {
     });
 });
 
+app.get("/ready", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Task Manager API is ready"
+    });
+});
+
 app.use("/api/tasks", taskRoutes);
 
 const PORT = process.env.PORT || 5000;

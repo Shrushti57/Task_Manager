@@ -1,0 +1,12 @@
+---
+common_packages:
+  - git
+  - curl
+  - wget
+
+project_directory: /opt/task-manager
+
+app_name: Task Manager
+app_environment: development
+app_port: 5000
+database_path: /app/database/tasks.db

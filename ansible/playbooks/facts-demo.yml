@@ -1,0 +1,21 @@
+---
+- name: Understand Ansible Facts
+  hosts: local
+  gather_facts: true
+
+  tasks:
+    - name: Display hostname
+      ansible.builtin.debug:
+        var: ansible_facts['hostname']
+
+    - name: Display operating system
+      ansible.builtin.debug:
+        var: ansible_facts['distribution']
+
+    - name: Display OS version
+      ansible.builtin.debug:
+        var: ansible_facts['distribution_version']
+
+    - name: Display available memory
+      ansible.builtin.debug:
+        var: ansible_facts['memtotal_mb']

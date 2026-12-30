@@ -1,0 +1,5 @@
+[local]
+localhost ansible_connection=local
+
+[remote]
+task-manager-vm ansible_host=YOUR_VM_PUBLIC_IP ansible_user=ubuntu

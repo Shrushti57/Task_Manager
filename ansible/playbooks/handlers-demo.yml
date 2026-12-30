@@ -1,0 +1,19 @@
+---
+- name: Learn Ansible handlers
+  hosts: local
+  become: true
+
+  tasks:
+    - name: Create a demo configuration file
+      ansible.builtin.copy:
+        content: |
+          application_name: Task Manager
+          environment: development
+        dest: /opt/task-manager/app-config.yml
+        mode: "0644"
+      notify: Show configuration update
+
+  handlers:
+    - name: Show configuration update
+      ansible.builtin.debug:
+        msg: "Configuration changed! The handler has been triggered."

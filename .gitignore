@@ -1,27 +1,55 @@
-# Dependencies
+# ==============================
+# Node.js dependencies
+# ==============================
 node_modules/
-frontend/node_modules/
-backend/node_modules/
 
+# ==============================
 # Environment variables
+# ==============================
 .env
 .env.*
 !.env.example
 
+# ==============================
 # SQLite database
+# ==============================
 backend/database/*.db
 backend/database/*.db-shm
 backend/database/*.db-wal
 
-# Build files
+# ==============================
+# Build output
+# ==============================
 frontend/dist/
 backend/dist/
 
+# ==============================
 # Logs
+# ==============================
 *.log
 npm-debug.log*
 
+# ==============================
 # OS and editor files
+# ==============================
 .DS_Store
 Thumbs.db
 .vscode/
+
+# ==============================
+# Terraform
+# ==============================
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+
+# ==============================
+# SSH private keys and certificates
+# ==============================
+*.pem
+
+# Ansible local inventory
+ansible/inventory/hosts.ini

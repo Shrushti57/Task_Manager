@@ -1,0 +1,18 @@
+---
+- name: Demonstrate Ansible Vault
+  hosts: local
+  become: true
+
+  pre_tasks:
+    - name: Load encrypted Vault variables
+      ansible.builtin.include_vars:
+        file: ../inventory/group_vars/vault.yml
+
+  tasks:
+    - name: Display database username
+      ansible.builtin.debug:
+        msg: "Database username is {{ db_username }}"
+
+    - name: Confirm API secret is loaded
+      ansible.builtin.debug:
+        msg: "API secret has been loaded successfully"
