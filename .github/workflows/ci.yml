@@ -131,3 +131,36 @@ jobs:
             ghcr.io/${{ steps.owner.outputs.name }}/task-manager-frontend:sha-${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # ------------------------------
+  # Deploy to Kubernetes
+  # ------------------------------
+  deploy-to-kubernetes:
+    name: Deploy to Minikube
+    runs-on: self-hosted
+
+    needs:
+      - docker-build-push
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Update backend deployment
+        run: |
+          kubectl set image deployment/task-manager-backend backend=ghcr.io/shrushti57/task-manager-backend:sha-${{ github.sha }}
+
+      - name: Update frontend deployment
+        run: |
+          kubectl set image deployment/task-manager-frontend frontend=ghcr.io/shrushti57/task-manager-frontend:sha-${{ github.sha }}
+
+      - name: Verify backend rollout
+        run: |
+          kubectl rollout status deployment/task-manager-backend --timeout=180s
+
+      - name: Verify frontend rollout
+        run: |
+          kubectl rollout status deployment/task-manager-frontend --timeout=180s
+
+      - name: Check Kubernetes pods
+        run: |
+          kubectl get pods
