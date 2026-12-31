@@ -4,13 +4,22 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'frontend/**'
+      - 'backend/**'
+      - 'k8s/**'
+      - 'docker-compose.yml'
+      - '.github/workflows/ci.yml'
 
   pull_request:
     branches:
       - main
-
-permissions:
-  contents: read
+    paths:
+      - 'frontend/**'
+      - 'backend/**'
+      - 'k8s/**'
+      - 'docker-compose.yml'
+      - '.github/workflows/ci.yml'
 
 jobs:
   # ------------------------------
